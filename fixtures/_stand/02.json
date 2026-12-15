@@ -1,0 +1,1 @@
+{"id": "02_extra_field", "spec": "dict{name:str}", "value": {"name": "x", "extra": 1}, "why": "dict без лишних полей"}

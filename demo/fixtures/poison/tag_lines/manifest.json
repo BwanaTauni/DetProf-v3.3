@@ -1,0 +1,9 @@
+{
+ "contract": "tag_lines",
+ "refusals": {
+  "01": {
+   "type": "ValueError",
+   "msg_prefix": "tag:"
+  }
+ }
+}

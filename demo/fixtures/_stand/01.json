@@ -1,0 +1,6 @@
+{
+ "id": "01",
+ "spec": "int>=0",
+ "value": true,
+ "why": "bool"
+}

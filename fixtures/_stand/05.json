@@ -1,0 +1,1 @@
+{"id": "05_str_len", "spec": "str.len<=3", "value": "длинно", "why": "нарушение str.len<=3"}

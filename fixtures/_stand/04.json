@@ -1,0 +1,1 @@
+{"id": "04_list_mixed", "spec": "list[int]", "value": [1, "2", 3], "why": "элемент списка не int"}

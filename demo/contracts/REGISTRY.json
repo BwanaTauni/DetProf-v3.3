@@ -1,0 +1,21 @@
+{
+  "v": 3,
+  "contracts": {
+    "cut_lines": {
+      "name": "конвейер: чистка строк",
+      "schema": "bytes",
+      "invariants": [{"op": "len_max", "arg": 4096}],
+      "eq": "bytes",
+      "refusal": {"type": "ValueError", "msg_prefix": "cut:"},
+      "layout": {"width_max": 200, "trailing_ws": false}
+    },
+    "tag_lines": {
+      "name": "конвейер: маркировка строк",
+      "schema": "bytes",
+      "invariants": [{"op": "len_max", "arg": 4096}],
+      "eq": "bytes",
+      "refusal": {"type": "ValueError", "msg_prefix": "tag:"},
+      "layout": {"width_max": 200, "trailing_ws": false}
+    }
+  }
+}

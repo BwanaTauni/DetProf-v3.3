@@ -1,0 +1,51 @@
+{
+  "v": 3,
+  "project": "Detprof-debug",
+  "created": "2026-12-15T08:37:33+00:00",
+  "algo": "sha256-lf",
+  "include": [
+    "detprof",
+    "CONSTITUTION.md",
+    "AGENT.md",
+    ".clinerules"
+  ],
+  "exclude": [
+    "detprof/reports",
+    "detprof/logs",
+    "STATUS.md",
+    "HEATMAP.md",
+    "dist",
+    "build",
+    ".venv",
+    "pycache",
+    ".pyc",
+    ".o",
+    ".git"
+  ],
+  "entries": {
+    ".clinerules": "ca4b0f3281b6bf8798bbefe0c83c3bbebc6c94e2278b1e40ce8b55c8fc269123",
+    "AGENT.md": "97bfe61d067d5cda03ed9959c7eb7ebeae1c3b621a5902ceab3222085e5bed00",
+    "CONSTITUTION.md": "cbadfe6762a4ce853093226a6d5c9821bdf8804a328a45966bdd67823d612b23",
+    "detprof/__init__.py": "2c122a7d4d27a4865b61de73e45a2f7dd69be03f9d610b81d9fcc2b51c72a0ce",
+    "detprof/__main__.py": "f0b5680f728e738002524e8d70d4300b6fee53610b0e3ad5855804e2b9ab9daa",
+    "detprof/bench.py": "4d6ca036022dfdbc2e5afd1a1626613483119da1e67728b7b4eddccc6e88838f",
+    "detprof/brief.py": "cf93393e14be288592cb41e897d8ce3ad4f6379e858c657045b3b069ea4e9b16",
+    "detprof/build.py": "a4e84047431c2f87c7eb1b5224d227d1f735e6c1722e659d9596337cdddd06b7",
+    "detprof/cli.py": "bf02bb00c19575a6bd8963c6c479bc37f9fbe2d28817aca3f08b22752d2fe26a",
+    "detprof/config.py": "85c77b796716e15ae4533bf39ad0b33837bd60038aa1a0a8022bd394215c8129",
+    "detprof/eve_lexicon.json": "7d9e788f6aefe4a5018bc8129405cac4ca7243b4e201fe6f835729cd4d75b052",
+    "detprof/fixtures.py": "38fb707d8941f6b0a99e6686bef404b2feda496001f5584df2fc07628999a3f8",
+    "detprof/g1_integrity.py": "8800efadfc8be3c50400a79b697d593dc8dfade3aee2a1917eb634944e7677a9",
+    "detprof/g2_contracts.py": "df47a52f0880f1de5b84389674777a790d13c33bed3d903fd0cc76afebd42d21",
+    "detprof/g5_seams.py": "348e56272151a61016d5004bc39a162c42259efdcc5e01040505c1ca5c8f7c3c",
+    "detprof/heatmap.py": "9f0fd2106b4834fce39dc22e4cbc492c6392e18c1fb42cbbf8705fd1b3042b02",
+    "detprof/maplib.py": "0d6007c836cdd3d48ae24c97ec1ae3346835e07850925841a10a4c881790708b",
+    "detprof/probe.py": "e1235cb2602afb14402b558cd56f27aec8efa9c3a35512ace5c4be01754574d8",
+    "detprof/rules.py": "d70eb61e1c4a916fcbd923e351b1cbe15b0daebc384b6f48628792457a5277ff",
+    "detprof/schema.py": "fcba087512fa45897269ce4019706ad0b6e2c14611d3b3a899e76a699646a1d7",
+    "detprof/seals.py": "22301ef5b4c977ba8497c6c30cd6791e21cc70872854c9015498d6e2dbf9ea3a",
+    "detprof/wavelock.py": "a153e91b1fafe3511ba709eaa94bf8a3150512fc3a22d4313f66f93e12f47149"
+  },
+  "digest": "ffb0b683edf6787f5798291be1047e4619e6cb87004c4cda0f0ae9a2b6db89e4",
+  "seal_id": "FFB0B683 - Sirppala - Civilian Minmatar Shuttle"
+}

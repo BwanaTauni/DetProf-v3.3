@@ -1,0 +1,13 @@
+{
+ "contract": "cut_lines",
+ "refusals": {
+  "01": {
+   "type": "ValueError",
+   "msg_prefix": "cut:"
+  },
+  "02": {
+   "type": "ValueError",
+   "msg_prefix": "cut:"
+  }
+ }
+}

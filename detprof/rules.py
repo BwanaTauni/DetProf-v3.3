@@ -41,8 +41,10 @@ def _pred(value, inv):
         bad = len(rows) < inv["arg"]
         return [f"len_min({inv['arg']}): длина {len(rows)}"] if bad else []
     if op == "len_max":
-        bad = len(rows) > inv["arg"]
-        return [f"len_max({inv['arg']}): длина {len(rows)}"] if bad else []
+        measured = value if isinstance(value, (str, bytes, bytearray)) else rows
+        length = len(measured)
+        bad = length > inv["arg"]
+        return [f"len_max({inv['arg']}): длина {length}"] if bad else []
     if op == "unique":
         keys = [_fval(r, inv) for r in rows]
         dup = sorted({repr(k) for k in keys if keys.count(k) > 1})

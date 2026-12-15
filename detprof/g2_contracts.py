@@ -9,7 +9,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from detprof import config, fixtures, rules, schema
+from detprof import config, fixtures, gate_util, rules, schema
 
 PREDS = ("len_min", "len_max", "unique", "not_null",
          "sorted", "range", "regex_match", "all_items")
@@ -184,7 +184,7 @@ def run_gate(root):
     for cid, c in contracts.items():
         red += check_contract(cid, c)
     more, notes = check_data(root, contracts)
-    red += more
+    red += more + gate_util.judge_nodes(root)
     yellow += notes
     if not (Path(root) / config.GOLDEN_DIR).is_dir():
         yellow.append("канарейки появятся с боевыми узлами (волна FIXTURE)")

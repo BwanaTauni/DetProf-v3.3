@@ -2,7 +2,7 @@
 
 Закрытый набор типов (конституция <7_CONTRACTS>), ничего сверх него:
   int|float|str|bool|bytes|path|null|list[T]|dict{имя:схема,...}|T|U
-  ограждения: int>=N, int<=N, float>=N, float<=N, str.len<=N, str.nonempty
+  ограждения: int>=N, int<=N, float>=N, float<=N, str.len<=N, bytes.len<=N
 Против тихих сбоев: bool НЕ int; dict без лишних полей; float принимает int;
 path = непустая строка. Предикаты/равенство/отказ — см. detprof/rules.py.
 Приёмка W03: python -m detprof.schema -> SELFTEST (10 контрольных значений).
@@ -83,6 +83,11 @@ def _atom(text):
         if text.startswith(prim):
             lo, hi, pos = _cmps(text, len(prim))
             return _tail((prim, lo, hi), text[pos:], text)
+    if text.startswith("bytes"):
+        rest = text[5:]
+        if rest.startswith(".len<="):
+            n, pos = _num(rest, 6)
+            return _tail(("bytes", n), rest[pos:], text)
     for prim in ("bool", "bytes", "path", "null"):
         if text == prim:
             return (prim,)
@@ -122,8 +127,12 @@ def _validate(value, spec, path):
     if kind == "str":
         return _str(value, spec, path)
     if kind == "bytes":
-        ok = isinstance(value, (bytes, bytearray))
-        return [] if ok else [f"{path}: ждётся bytes"]
+        if not isinstance(value, (bytes, bytearray)):
+            return [f"{path}: ждётся bytes"]
+        maximum = spec[1] if len(spec) > 1 else None
+        if maximum is not None and len(value) > maximum:
+            return [f"{path}: bytes длиннее {maximum}"]
+        return []
     if kind == "path":
         ok = isinstance(value, str) and bool(value)
         return [] if ok else [f"{path}: ждётся path (непустая строка)"]
@@ -180,6 +189,10 @@ SELFTEST = [
     ("list[dict{id:int, val:float>=0}]", [{"id": 1, "val": -0.5}], False),
     ("str.nonempty", "x", True),
     ("str.nonempty", "", False),                # пустая строка
+    ("str.len<=3", "abc", True),
+    ("str.len<=3", "abcd", False),
+    ("bytes.len<=3", b"abc", True),
+    ("bytes.len<=3", b"abcd", False),
     ("int|str", "ok", True),
     ("int|str", 1.5, False),                    # float не входит в union
     ("dict{a:int}", {"a": 1, "b": 2}, False),   # лишнее поле

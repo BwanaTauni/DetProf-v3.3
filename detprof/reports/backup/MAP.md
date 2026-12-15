@@ -14,7 +14,7 @@ U probe detprof/probe.py - 242 -> raid:off bud:- entry:no nb:config,fixtures
 U bench detprof/bench.py - 242 -> raid:off bud:- entry:no nb:config,heatmap
 U heatmap detprof/heatmap.py - 137 -> raid:off bud:- entry:no nb:bench,config
 U g5 detprof/g5_seams.py - 199 -> raid:off bud:- entry:no nb:g2,rules,schema
-U build detprof/build.py - 244 -> raid:off bud:- entry:no nb:bench,config,fixtures,heatmap,probe,seals,wavelock
+U build detprof/build.py - 235 -> raid:off bud:- entry:no nb:bench,config,fixtures,gate_util,heatmap,seals,wavelock
 U brief detprof/brief.py - 99 -> raid:off bud:- entry:no nb:config,seals,wavelock
 U wavelock detprof/wavelock.py - 220 -> raid:off bud:- entry:no nb:config,seals
 U gate_util detprof/gate_util.py - 153 -> raid:off bud:- entry:no nb:config,probe,heatmap,fixtures

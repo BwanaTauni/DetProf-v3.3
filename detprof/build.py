@@ -80,9 +80,13 @@ def smoke_dist(dist, root, entry):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "dist"
         shutil.copytree(dist, work)
-        proc = subprocess.run([sys.executable, str(work / entry)],
-                              input=(Path(root) / config.E2E_IN).read_bytes(),
-                              capture_output=True)
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(work / entry)],
+                input=(Path(root) / config.E2E_IN).read_bytes(),
+                capture_output=True, timeout=config.SMOKE_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            return [f"дымовой: тайм-аут {config.SMOKE_TIMEOUT_S}s"]
         if proc.returncode != 0:
             return [f"дымовой: dist/ падает, код {proc.returncode}"]
         exp = (Path(root) / config.E2E_OUT).read_bytes()
@@ -222,6 +226,15 @@ def selftest():
         (Path(root) / config.E2E_OUT).write_bytes(b"WRONG")
         results.append(any("дымовой" in x
                            for x in smoke_dist(root / "dist", root, "main.py")))
+        hang = root / "dist" / "hang.py"
+        hang.write_text("while True:\n    pass\n", encoding="utf-8", newline="\n")
+        old_timeout = config.SMOKE_TIMEOUT_S
+        config.SMOKE_TIMEOUT_S = 0.1
+        try:
+            timeout_red = smoke_dist(root / "dist", root, "hang.py")
+        finally:
+            config.SMOKE_TIMEOUT_S = old_timeout
+        results.append(any("тайм-аут" in x for x in timeout_red))
         _w(root, "src/nodes/demo.py", "def run(x):\n    return x + b'ab'\n")
         result = gate_util.probe_coverage(root)
         results.append(not result["red"] and any(
@@ -231,5 +244,5 @@ def selftest():
 
 if __name__ == "__main__":
     ok = selftest()
-    print(f"контрольные значения сборки: {ok}/7")
-    raise SystemExit(0 if ok == 7 else 20)
+    print(f"контрольные значения сборки: {ok}/8")
+    raise SystemExit(0 if ok == 8 else 20)

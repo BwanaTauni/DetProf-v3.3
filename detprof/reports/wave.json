@@ -1,9 +1,9 @@
 {
- "wave": "CODE:detprof/build.py,detprof/gate_util.py,MAP.md",
- "opened": "2026-12-15T14:58:57+00:00",
+ "wave": "CODE:detprof/build.py,detprof/config.py,MAP.md",
+ "opened": "2026-12-15T14:59:29+00:00",
  "allow": [
   "detprof/build.py",
-  "detprof/gate_util.py",
+  "detprof/config.py",
   "MAP.md"
  ],
  "snapshot": {
@@ -11,7 +11,7 @@
   ".gitattributes": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
   "AGENT.md": "97bfe61d067d5cda03ed9959c7eb7ebeae1c3b621a5902ceab3222085e5bed00",
   "CONSTITUTION.md": "cbadfe6762a4ce853093226a6d5c9821bdf8804a328a45966bdd67823d612b23",
-  "MAP.md": "e1fe7f207d6fb16ad8fe9fcbb0628833792f8836ec03dc69c5e32df4135de79c",
+  "MAP.md": "1cde11e78d2ce0b1ea7e1a798f0551acf4761a4f7ad7e8ab011cbb5301c220c3",
   "README.md": "5c52594ffcc8a8bc3228205ba2e5159fec856ab9cfddf7d7b75ff1e0c8c96f1f",
   "contracts/REGISTRY.json": "b3db3e60a72e3f5c6bbf5f7f7b3d5ff2a88f7753842a4bb37353046a5cf483c0",
   "demo/MAP.md": "fe291c088be149774ba9a98a2b976ba60de97011ef02628da143989bf8a9ee8b",
@@ -45,7 +45,7 @@
   "detprof/__main__.py": "f0b5680f728e738002524e8d70d4300b6fee53610b0e3ad5855804e2b9ab9daa",
   "detprof/bench.py": "4d6ca036022dfdbc2e5afd1a1626613483119da1e67728b7b4eddccc6e88838f",
   "detprof/brief.py": "cf93393e14be288592cb41e897d8ce3ad4f6379e858c657045b3b069ea4e9b16",
-  "detprof/build.py": "a4e84047431c2f87c7eb1b5224d227d1f735e6c1722e659d9596337cdddd06b7",
+  "detprof/build.py": "85097a49f1d6d84216cb458423b8d8213b4763d92c3e45efca7e2abc8127ee5a",
   "detprof/cli.py": "51433d4bc3d3690488066308ce9392586b724c3ffcd198135d0296474ebb5128",
   "detprof/config.py": "85c77b796716e15ae4533bf39ad0b33837bd60038aa1a0a8022bd394215c8129",
   "detprof/eve_lexicon.json": "7d9e788f6aefe4a5018bc8129405cac4ca7243b4e201fe6f835729cd4d75b052",
@@ -73,6 +73,6 @@
  "backed": [
   "MAP.md",
   "detprof/build.py",
-  "detprof/gate_util.py"
+  "detprof/config.py"
  ]
 }

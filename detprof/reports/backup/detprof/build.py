@@ -7,7 +7,6 @@ src/ -> "BLOCKED: NO_RELEASE_TARGET" (жёлтый, код 10); ON_FAIL ->
 dist/BROKEN.txt. Эталоны E2E: config.E2E_IN/E2E_OUT. Приёмка: build.
 """
 import hashlib
-import importlib.util
 import shutil
 import subprocess
 import sys
@@ -15,7 +14,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from detprof import bench, config, fixtures, heatmap, probe, seals, wavelock
+from detprof import bench, config, fixtures, gate_util, heatmap, seals, wavelock
 
 
 def map_meta(root):
@@ -36,9 +35,15 @@ def map_meta(root):
 
 
 def check_assets(root):
-    """Манифест ассетов: каждый на месте. -> нарушения."""
-    return [f"ассет отсутствует: {p}" for p in map_meta(root)[1]
-            if not (Path(root) / p).is_file()]
+    """Манифест ассетов: путь безопасен и каждый файл на месте."""
+    root, bad = Path(root), []
+    for rel in map_meta(root)[1]:
+        path = Path(rel)
+        if path.is_absolute() or ".." in path.parts:
+            bad.append(f"недопустимый путь ассета: {rel}")
+        elif not (root / path).is_file():
+            bad.append(f"ассет отсутствует: {rel}")
+    return bad
 
 
 def pack(root):
@@ -57,9 +62,9 @@ def pack(root):
     return dist
 
 
-def check_dist(dist, entry):
-    """В dist/ лишнего нет: src/**, entry и служебные файлы сборки."""
-    allowed = {"BUILDINFO.txt", "BROKEN.txt", entry}
+def check_dist(dist, entry, assets=()):
+    """В dist/ только src/**, entry, MAP-ассеты и служебные файлы."""
+    allowed = {"BUILDINFO.txt", "BROKEN.txt", entry, *assets}
     bad = []
     for p in dist.rglob("*"):
         rel = p.relative_to(dist).as_posix()
@@ -108,38 +113,19 @@ def buildinfo(root, dist):
     return seal_id, len(files)
 
 
-def probe_coverage(root):
-    """G3b для сборки: покрытие щупа >= PROBE_COVERAGE_MIN. -> (красные, отчёт)."""
-    red, notes, total, killed = [], [], 0, 0
-    nodes = Path(root) / config.NODES_DIR
-    for p in sorted(nodes.glob("*.py")) if nodes.is_dir() else []:
-        gold = Path(root) / config.GOLDEN_DIR / p.stem
-        if not gold.is_dir():
-            continue
-        poison = Path(root) / config.POISON_DIR / p.stem
-        res = probe.probe_node(p, gold, poison if poison.is_dir() else None,
-                               Path(root))
-        total, killed = total + res["total"], killed + res["killed"]
-        notes.append(f"{p.stem}: {res['report']}")
-        notes += [f"{p.stem}: подсказка: {h}" for h in res["hints"]]
-    if total and 100 * killed / total < config.PROBE_COVERAGE_MIN:
-        red.append(f"щуп: покрытие {killed}/{total} < "
-                   f"{config.PROBE_COVERAGE_MIN}% — сборка заблокирована")
-    return red, notes
-
-
 def preconditions(root):
-    """Сборка только при здоровых рубежах, G4 != red и покрытии щупа."""
-    bad = []
-    for gid, mod in (("G1", "detprof.g1_integrity"), ("G2", "detprof.g2_contracts"),
-                     ("G5", "detprof.g5_seams")):
-        status = importlib.import_module(mod).run_gate(root).get("status")
-        if status not in ("ok", "skip"):
-            bad.append(f"предусловие: {gid}={status}")
-    if bench.run_gate(root).get("color") == "RED":
-        bad.append("предусловие: G4=red")
-    red, _ = probe_coverage(root)
-    return bad + red
+    """Общие изолированные рубежи; отдельно вернуть факт поломки стенда."""
+    bad, stand = [], False
+    gates = (("G1", "detprof.g1_integrity"), ("G2", "detprof.g2_contracts"),
+             ("G4", "detprof.bench"), ("G5", "detprof.g5_seams"),
+             ("G3b", "detprof.gate_util"))
+    for gid, module in gates:
+        status, color, notes, _warnings, broken = gate_util.isolated_gate(
+            gid, module, root)
+        stand = stand or broken
+        if color == "RED" or status in ("error", "fail", "stand"):
+            bad.extend(notes)
+    return bad, stand
 
 
 def cmd(root, ns):
@@ -152,13 +138,17 @@ def cmd(root, ns):
                            "(пустой src/ или нет entry)",
                 "next": "сборка — когда в src/ появятся боевые модули",
                 "warnings": [], "gates": {}}
-    red = check_assets(root) + preconditions(root)
+    red = check_assets(root)
+    checks, stand = preconditions(root)
+    red += checks
     if red:
-        return {"color": "RED", "status": "BLOCKED",
+        return {"color": "RED", "status": "BROKEN_STAND" if stand else "BLOCKED",
                 "summary": "сборка заблокирована: " + red[0],
-                "next": "см. предупреждения", "warnings": red, "gates": {}}
+                "next": "см. предупреждения", "warnings": red, "gates": {},
+                "stand": stand}
     dist = pack(root)
-    red = check_dist(dist, entry) + smoke_dist(dist, root, entry)
+    red = check_dist(dist, entry, map_meta(root)[1])
+    red += smoke_dist(dist, root, entry)
     if red:
         (dist / "BROKEN.txt").write_text("\n".join(red), encoding="utf-8",
                                          newline="\n")
@@ -191,11 +181,11 @@ def _mini(root):
     _w(root, config.E2E_IN, b"hi\n")
     _w(root, config.E2E_OUT, b"ECHO:hi\n")
     _w(root, "src/core/engine.py", "VERSION = 1\n")
-    _w(root, "src/assets/logo.txt", "logo")
+    _w(root, "assets/logo.txt", "logo")
     _w(root, "main.py", "import sys\ndata = sys.stdin.read()\n"
                         "sys.stdout.write('ECHO:' + data)\n")
     _w(root, "MAP.md", "# MAP v3 | project=demo | entry=main.py | loc=2/80\n"
-                       "A src/assets/logo.txt used:main\n")
+                       "A assets/logo.txt used:main\n")
     _w(root, f"{config.GOLDEN_DIR}/demo/manifest.json", '{"eq": "bytes"}')
     for i, (a, b) in enumerate((("xy", "xyab"), ("ab", "abab"), ("cd", "cdab"),
                                 ("ef", "efab"), ("gh", "ghab")), 1):
@@ -215,10 +205,10 @@ def selftest():
         root = Path(tmp)
         _mini(root)
         wavelock.open_ticket(root, "SELFTEST", ["."])
-        (root / "src" / "assets" / "logo.txt").unlink()
+        (root / "assets" / "logo.txt").unlink()
         results.append(any("ассет отсутствует" in x for x in check_assets(root)))
-        (root / "src" / "assets" / "logo.txt").write_text("logo", encoding="utf-8",
-                                                          newline="\n")
+        (root / "assets" / "logo.txt").write_text("logo", encoding="utf-8",
+                                                    newline="\n")
         res = cmd("/nonexistent-build-root", None)
         results.append(res["status"] == "BLOCKED: NO_RELEASE_TARGET")
         res = cmd(root, None)
@@ -233,8 +223,9 @@ def selftest():
         results.append(any("дымовой" in x
                            for x in smoke_dist(root / "dist", root, "main.py")))
         _w(root, "src/nodes/demo.py", "def run(x):\n    return x + b'ab'\n")
-        red, notes = probe_coverage(root)
-        results.append(red == [] and any("убито 1/1" in n for n in notes))
+        result = gate_util.probe_coverage(root)
+        results.append(not result["red"] and any(
+            "убито 1/1" in n for n in result["notes"]))
     return sum(1 for r in results if r)
 
 

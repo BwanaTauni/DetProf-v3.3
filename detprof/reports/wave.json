@@ -1,9 +1,9 @@
 {
- "wave": "CODE:detprof/schema.py,detprof/rules.py,MAP.md",
- "opened": "2026-12-15T14:57:04+00:00",
+ "wave": "CODE:detprof/build.py,detprof/gate_util.py,MAP.md",
+ "opened": "2026-12-15T14:58:57+00:00",
  "allow": [
-  "detprof/schema.py",
-  "detprof/rules.py",
+  "detprof/build.py",
+  "detprof/gate_util.py",
   "MAP.md"
  ],
  "snapshot": {
@@ -11,7 +11,7 @@
   ".gitattributes": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
   "AGENT.md": "97bfe61d067d5cda03ed9959c7eb7ebeae1c3b621a5902ceab3222085e5bed00",
   "CONSTITUTION.md": "cbadfe6762a4ce853093226a6d5c9821bdf8804a328a45966bdd67823d612b23",
-  "MAP.md": "e879c423d19333fa600473f0edf2b41478d9d23791f63d0c7d43d0c1d5a07a33",
+  "MAP.md": "e1fe7f207d6fb16ad8fe9fcbb0628833792f8836ec03dc69c5e32df4135de79c",
   "README.md": "5c52594ffcc8a8bc3228205ba2e5159fec856ab9cfddf7d7b75ff1e0c8c96f1f",
   "contracts/REGISTRY.json": "b3db3e60a72e3f5c6bbf5f7f7b3d5ff2a88f7753842a4bb37353046a5cf483c0",
   "demo/MAP.md": "fe291c088be149774ba9a98a2b976ba60de97011ef02628da143989bf8a9ee8b",
@@ -57,8 +57,8 @@
   "detprof/heatmap.py": "9f0fd2106b4834fce39dc22e4cbc492c6392e18c1fb42cbbf8705fd1b3042b02",
   "detprof/maplib.py": "0d6007c836cdd3d48ae24c97ec1ae3346835e07850925841a10a4c881790708b",
   "detprof/probe.py": "e1235cb2602afb14402b558cd56f27aec8efa9c3a35512ace5c4be01754574d8",
-  "detprof/rules.py": "d70eb61e1c4a916fcbd923e351b1cbe15b0daebc384b6f48628792457a5277ff",
-  "detprof/schema.py": "fcba087512fa45897269ce4019706ad0b6e2c14611d3b3a899e76a699646a1d7",
+  "detprof/rules.py": "de0bb0eaf6fea0e4896723d9dd3553014129cb93dc97be26cd5ad0a2ed8dea0f",
+  "detprof/schema.py": "a991dac5a20807757cefefe8f52a1087dcdc202402ec6b0ea45cd3bb5d0b120b",
   "detprof/seals.py": "22301ef5b4c977ba8497c6c30cd6791e21cc70872854c9015498d6e2dbf9ea3a",
   "detprof/wavelock.py": "a153e91b1fafe3511ba709eaa94bf8a3150512fc3a22d4313f66f93e12f47149",
   "docs/ARCHITECTURE.md": "122321a040dde4f7c422e15c8ac542185be1135a1cbbdd9bfb4c6a58b40dc5c4",
@@ -72,7 +72,7 @@
  },
  "backed": [
   "MAP.md",
-  "detprof/rules.py",
-  "detprof/schema.py"
+  "detprof/build.py",
+  "detprof/gate_util.py"
  ]
 }

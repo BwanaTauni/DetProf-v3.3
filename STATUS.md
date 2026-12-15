@@ -9,3 +9,4 @@ GATES - | HEAT:- | MAP:-
 RUN | 2026-12-15T14:28:23+00:00 | RED | G1:fail,G2:ok,G3b:skip,G4:skip,G5:skip
 RUN | 2026-12-15T14:56:46+00:00 | RED | G1:fail,G2:ok,G3b:skip,G4:skip,G5:skip
 RUN | 2026-12-15T14:57:17+00:00 | RED | G1:fail,G2:ok,G3b:skip,G4:skip,G5:skip
+RUN | 2026-12-15T14:59:23+00:00 | RED | G1:fail,G2:ok,G3b:skip,G4:skip,G5:skip

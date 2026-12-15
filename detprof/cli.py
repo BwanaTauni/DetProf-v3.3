@@ -18,14 +18,15 @@ import types
 from datetime import datetime, timezone
 from pathlib import Path
 
-from detprof import config, seals as seals_mod
+from detprof import config, gate_util, seals as seals_mod
 
 COLOR_WORD = {"GREEN": "ЗЕЛЁНЫЙ", "YELLOW": "ЖЁЛТЫЙ", "RED": "КРАСНЫЙ"}
 EXIT_OF = {"GREEN": config.EXIT_GREEN, "YELLOW": config.EXIT_YELLOW,
            "RED": config.EXIT_RED}
 WORST = {"GREEN": 0, "YELLOW": 1, "RED": 2}
 GATE_MODULES = [("G1", "detprof.g1_integrity"), ("G2", "detprof.g2_contracts"),
-                ("G4", "detprof.bench"), ("G5", "detprof.g5_seams")]
+                ("G3b", "detprof.gate_util"), ("G4", "detprof.bench"),
+                ("G5", "detprof.g5_seams")]
 PREFLIGHT_CMDS = ("brief", "run", "bench", "build")
 
 
@@ -62,6 +63,8 @@ def write_result(root: Path, cmd: str, v: dict, wall_ms: int) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8", newline="\n")
+    if cmd == "run":
+        gate_util.record_run(root, v)
 
 
 def ensure_status(root: Path) -> None:
@@ -118,24 +121,7 @@ def worst(colors: list[str]) -> str:
 
 def _one_gate(gid: str, mod_name: str, root: Path) -> tuple:
     """Один рубеж в изоляции: (статус, цвет, заметки, предупреждения, stand)."""
-    try:
-        mod = importlib.import_module(mod_name)
-    except Exception:
-        traceback.print_exc()
-        return "stand", "RED", [f"{gid} stand: {mod_name} не импортируется"], [], True
-    fn = getattr(mod, "run_gate", None)
-    if fn is None:
-        return "stand", "RED", [f"{gid} stand: нет run_gate в {mod_name}"], [], True
-    try:
-        res = fn(root)
-    except Exception as exc:
-        traceback.print_exc()
-        last = traceback.format_exc().strip().splitlines()[-1]
-        return ("error", "RED", [f"{gid} error: {type(exc).__name__}: {exc}"],
-                [last], False)
-    status = res.get("status", "?")
-    return (status, res.get("color", "YELLOW"),
-            [f"{gid} {status}: {res.get('summary', '')}"], [], status == "stand")
+    return gate_util.isolated_gate(gid, mod_name, root)
 
 
 def cmd_run(root: Path) -> dict:

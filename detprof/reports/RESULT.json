@@ -1,17 +1,17 @@
 {
   "cmd": "run",
-  "ts": "2026-12-15T14:59:54+00:00",
-  "seal_id": "FFB0B683 - Sirppala - Civilian Minmatar Shuttle",
+  "ts": "2026-12-15T15:02:48+00:00",
+  "seal_id": "B34AA399 - Todifrauan - Dominix",
   "gates": {
-    "G1": "fail",
+    "G1": "ok",
     "G2": "ok",
     "G3b": "skip",
     "G4": "skip",
     "G5": "skip"
   },
-  "color": "RED",
+  "color": "YELLOW",
   "status": "OK",
   "next": "см. статусы рубежей в gates",
   "warnings": [],
-  "wall_ms": 199
+  "wall_ms": 224
 }

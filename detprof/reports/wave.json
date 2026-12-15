@@ -1,8 +1,7 @@
 {
- "wave": "CODE:detprof/eve_lexicon.json,MAP.md",
- "opened": "2026-12-15T14:59:50+00:00",
+ "wave": "CODE:MAP.md",
+ "opened": "2026-12-15T15:02:44+00:00",
  "allow": [
-  "detprof/eve_lexicon.json",
   "MAP.md"
  ],
  "snapshot": {
@@ -47,7 +46,7 @@
   "detprof/build.py": "e751aeb706df1aa03b83a90e5347d7c2d82d90f61fdefd2e70a8fe3d8a68635a",
   "detprof/cli.py": "51433d4bc3d3690488066308ce9392586b724c3ffcd198135d0296474ebb5128",
   "detprof/config.py": "7d7246d0fe0e4513ebd61c9848f6a802afdc9b5d88fee6b1ee93432d23a6599f",
-  "detprof/eve_lexicon.json": "7d9e788f6aefe4a5018bc8129405cac4ca7243b4e201fe6f835729cd4d75b052",
+  "detprof/eve_lexicon.json": "0d40eac4311923148742a9e35c5df7eb202bc7f15aa9dddc67e7b07fcfa2716a",
   "detprof/fixtures.py": "38fb707d8941f6b0a99e6686bef404b2feda496001f5584df2fc07628999a3f8",
   "detprof/g1_integrity.py": "8800efadfc8be3c50400a79b697d593dc8dfade3aee2a1917eb634944e7677a9",
   "detprof/g2_contracts.py": "cee43875ed44edc6c618cc43c92e5cda940768c9fe26f14d8d908a4ed97a8153",
@@ -70,7 +69,6 @@
   "src/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
  },
  "backed": [
-  "MAP.md",
-  "detprof/eve_lexicon.json"
+  "MAP.md"
  ]
 }

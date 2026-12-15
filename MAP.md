@@ -5,7 +5,7 @@ U seals detprof/seals.py - 217 -> raid:off bud:- entry:no nb:config,cli
 U cli detprof/cli.py - 235 -> raid:off bud:- entry:no nb:main,config,seals,fixtures,gate_util
 U main detprof/__main__.py - 10 -> raid:off bud:- entry:no nb:cli
 U schema detprof/schema.py - 214 -> raid:off bud:- entry:no nb:rules
-U rules detprof/rules.py - 143 -> raid:off bud:- entry:no nb:schema
+U rules detprof/rules.py - 145 -> raid:off bud:- entry:no nb:schema
 U g1 detprof/g1_integrity.py - 220 -> raid:off bud:- entry:no nb:config,seals,maplib,wavelock
 U maplib detprof/maplib.py - 206 -> raid:off bud:- entry:no nb:-
 U fixtures detprof/fixtures.py - 249 -> raid:off bud:- entry:no nb:schema,rules
